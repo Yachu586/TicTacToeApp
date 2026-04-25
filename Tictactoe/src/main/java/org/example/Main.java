@@ -1,28 +1,18 @@
-import java.util.Random;
+import java.util.Scanner;
 
-public class Toss {
+public class UserInput {
+
+    public static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt();
+
+        return slot;
+    }
+
     public static void main(String[] args) {
-
-        Random random = new Random();
-
-        int toss = random.nextInt(2); // 0 or 1
-
-        char playerSymbol;
-        char computerSymbol;
-        String firstPlayer;
-
-        if (toss == 0) {
-            playerSymbol = 'X';
-            computerSymbol = 'O';
-            firstPlayer = "Player";
-        } else {
-            playerSymbol = 'O';
-            computerSymbol = 'X';
-            firstPlayer = "Computer";
-        }
-
-        System.out.println("Player Symbol: " + playerSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
-        System.out.println("First Turn: " + firstPlayer);
+        int userSlot = getUserSlot();
+        System.out.println("User selected slot: " + userSlot);
     }
 }
