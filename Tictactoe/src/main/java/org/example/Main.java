@@ -1,18 +1,7 @@
-public class MoveValidator {
+public class PlaceMove {
 
-    public static boolean isValidMove(char[][] board, int row, int col) {
-
-        // Check boundary
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] != ' ') {
-            return false;
-        }
-
-        return true;
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 
     public static void main(String[] args) {
@@ -25,11 +14,10 @@ public class MoveValidator {
 
         int row = 1;
         int col = 1;
+        char symbol = 'X';
 
-        if (isValidMove(board, row, col)) {
-            System.out.println("Move Accepted");
-        } else {
-            System.out.println("Invalid Move");
-        }
+        placeMove(board, row, col, symbol);
+
+        System.out.println("Move placed at (" + row + "," + col + ")");
     }
 }
