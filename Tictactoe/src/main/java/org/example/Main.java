@@ -1,18 +1,21 @@
-import java.util.Scanner;
+public class SlotConverter {
 
-public class UserInput {
+    public static int[] convertSlotToIndex(int slot) {
 
-    public static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
 
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
-
-        return slot;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
-        int userSlot = getUserSlot();
-        System.out.println("User selected slot: " + userSlot);
+
+        int slot = 5; // example slot
+
+        int[] index = convertSlotToIndex(slot);
+
+        System.out.println("Row: " + index[0]);
+        System.out.println("Column: " + index[1]);
     }
+}
 }
