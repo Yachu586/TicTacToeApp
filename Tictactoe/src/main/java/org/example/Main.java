@@ -1,21 +1,35 @@
-public class SlotConverter {
+public class MoveValidator {
 
-    public static int[] convertSlotToIndex(int slot) {
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
+        // Check boundary
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-        return new int[]{row, col};
+        // Check if cell is empty
+        if (board[row][col] != ' ') {
+            return false;
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
 
-        int slot = 5; // example slot
+        char[][] board = {
+                {' ', ' ', ' '},
+                {' ', ' ', ' '},
+                {' ', ' ', ' '}
+        };
 
-        int[] index = convertSlotToIndex(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Row: " + index[0]);
-        System.out.println("Column: " + index[1]);
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move Accepted");
+        } else {
+            System.out.println("Invalid Move");
+        }
     }
-}
 }
