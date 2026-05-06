@@ -1,23 +1,30 @@
-public class PlaceMove {
+import java.util.Random;
 
-    public static void placeMove(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
+public class ComputerMove {
+
+    static char[] board = {'1','2','3','4','5','6','7','8','9'};
+
+    public static boolean isValidMove(int pos) {
+        if(board[pos] != 'X' && board[pos] != 'O') {
+            return true;
+        }
+        return false;
+    }
+
+    public static void computerMove() {
+
+        Random random = new Random();
+        int move;
+
+        do {
+            move = random.nextInt(9); // generates 0–8
+        } while(!isValidMove(move));
+
+        board[move] = 'O';  // computer symbol
+        System.out.println("Computer placed O in position " + (move + 1));
     }
 
     public static void main(String[] args) {
-
-        char[][] board = {
-                {' ', ' ', ' '},
-                {' ', ' ', ' '},
-                {' ', ' ', ' '}
-        };
-
-        int row = 1;
-        int col = 1;
-        char symbol = 'X';
-
-        placeMove(board, row, col, symbol);
-
-        System.out.println("Move placed at (" + row + "," + col + ")");
+        computerMove();
     }
 }
