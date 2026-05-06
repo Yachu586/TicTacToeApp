@@ -1,21 +1,25 @@
-public static boolean checkWin(char[] board, char player) {
+public class UC10DrawCheck {
 
-    int[][] winPatterns = {
-            {0,1,2}, {3,4,5}, {6,7,8},   // rows
-            {0,3,6}, {1,4,7}, {2,5,8},   // columns
-            {0,4,8}, {2,4,6}             // diagonals
-    };
+    static char[] board = {'X','O','X','X','O','O','O','X','X'};
 
-    for(int i = 0; i < winPatterns.length; i++) {
+    public static boolean checkDraw(char[] board) {
 
-        int a = winPatterns[i][0];
-        int b = winPatterns[i][1];
-        int c = winPatterns[i][2];
-
-        if(board[a] == player && board[b] == player && board[c] == player) {
-            return true;
+        for(int i = 0; i < board.length; i++) {
+            if(board[i] != 'X' && board[i] != 'O') {
+                return false; // empty space exists
+            }
         }
+
+        return true; // board full → draw
     }
 
-    return false;
+    public static void main(String[] args) {
+
+        if(checkDraw(board)) {
+            System.out.println("Game is a Draw!");
+        } else {
+            System.out.println("Game still in progress.");
+        }
+
+    }
 }
