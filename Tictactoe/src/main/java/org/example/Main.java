@@ -1,79 +1,21 @@
-import java.util.Scanner;
+public static boolean checkWin(char[] board, char player) {
 
-public class GameLoop {
+    int[][] winPatterns = {
+            {0,1,2}, {3,4,5}, {6,7,8},   // rows
+            {0,3,6}, {1,4,7}, {2,5,8},   // columns
+            {0,4,8}, {2,4,6}             // diagonals
+    };
 
-    static char[] board = {'1','2','3','4','5','6','7','8','9'};
-    static char currentPlayer = 'X';
+    for(int i = 0; i < winPatterns.length; i++) {
 
-    public static void playerMove() {
-        Scanner sc = new Scanner(System.in);
-        int move;
+        int a = winPatterns[i][0];
+        int b = winPatterns[i][1];
+        int c = winPatterns[i][2];
 
-        System.out.print("Player " + currentPlayer + " enter position (1-9): ");
-        move = sc.nextInt() - 1;
-
-        if(board[move] != 'X' && board[move] != 'O') {
-            board[move] = currentPlayer;
-        } else {
-            System.out.println("Invalid move! Try again.");
-            playerMove();
+        if(board[a] == player && board[b] == player && board[c] == player) {
+            return true;
         }
     }
 
-    public static boolean checkDraw() {
-        for(char c : board) {
-            if(c != 'X' && c != 'O') {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static void switchTurn() {
-        if(currentPlayer == 'X')
-            currentPlayer = 'O';
-        else
-            currentPlayer = 'X';
-    }
-
-    public static void main(String[] args) {
-
-        boolean gameOver = false;
-
-        while(!gameOver) {
-
-            playerMove();
-
-            if(checkWin()) {
-                System.out.println("Player " + currentPlayer + " wins!");
-                gameOver = true;
-            }
-            else if(checkDraw()) {
-                System.out.println("Game is a draw!");
-                gameOver = true;
-            }
-            else {
-                switchTurn();
-            }
-        }
-    }
-
-    public static boolean checkWin() {
-
-        int[][] winPatterns = {
-                {0,1,2},{3,4,5},{6,7,8},
-                {0,3,6},{1,4,7},{2,5,8},
-                {0,4,8},{2,4,6}
-        };
-
-        for(int[] pattern : winPatterns) {
-            if(board[pattern[0]] == currentPlayer &&
-                    board[pattern[1]] == currentPlayer &&
-                    board[pattern[2]] == currentPlayer) {
-                return true;
-            }
-        }
-
-        return false;
-    }
+    return false;
 }
